@@ -83,9 +83,9 @@ issue tracker 與分類標籤詞彙應該已經提供給你了。如果沒有，
 
 <issue-template>
 
-## Parent（父 issue）
+## Parent（父 issue，選用）
 
-指向 tracker 上父 issue 的引用（如果來源是既有的 issue；否則省略這一節）。
+父 issue 的標題，後面接著它在 tracker 上的引用。
 
 ## What to build（要建立什麼）
 
