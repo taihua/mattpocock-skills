@@ -35,7 +35,7 @@
 | `assets/*` | 可重複使用的元件，從一份共用樣式表開始，讓課程看起來像一套完整的課程 |
 | `NOTES.md` | 你表達過的教學偏好 |
 
-關於這份清單有兩點說明。詞彙表適合大多數主題，但這個 skill 附帶了一份 `SKILL.md` 已經不再連結的 `GLOSSARY-FORMAT.md`，所以只有在你要求時才會得到一份（[issue #559](https://github.com/mattpocock/skills/issues/559)）。這一切都會落在你執行 `/teach` 的那個目錄中。
+這一切都會落在你執行 `/teach` 的那個目錄中。
 
 ## 儲存強度，而不是流暢度
 

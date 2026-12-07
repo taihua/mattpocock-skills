@@ -27,13 +27,13 @@ disable-model-invocation: true
 - `docs/agents/`：這個 skill 先前的產出是否已經存在？
 - `.scratch/`：這是已經在使用本地 markdown issue tracker 慣例的跡象
 - `triage` skill 是否已安裝？（在這個 skill 旁邊有一個 `triage` skill 資料夾，或你可用的 skill 中有 `triage`。）這決定了 B 節是否需要執行。
-- Monorepo 的跡象：`pnpm-workspace.yaml`、`package.json` 中的 `workspaces` 欄位，或有內容的 `packages/*` 且各自有自己的 `src/`。這些只會出現在真正大型的多套件 repo 中；沒有這些就代表單一 context，幾乎所有 repo 都是如此。
+- DDD 意義上的[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)。幾乎每個 repo 都只有一個。
 
 ### 2. 呈現發現並詢問
 
 摘要說明有哪些東西存在、缺少哪些。然後依序處理各節。一節、一個答案，然後下一節。
 
-每一節都先給出建議的答案，讓使用者一個字就能接受。只有在選擇確實會分岔時才附上一行說明；當探索已經決定了某一節時就整節跳過（`triage` 沒安裝時跳過 B 節，沒有 monorepo 時跳過 C 節）。
+每一節都先給出建議的答案，讓使用者一個字就能接受。只有在選擇確實會分岔時才附上一行說明；當探索已經決定了某一節時就整節跳過（`triage` 沒安裝時跳過 B 節，只有一個限界上下文時跳過 C 節）。
 
 **A 節：Issue tracker。**
 
@@ -60,7 +60,7 @@ GitHub 或 GitLab tracker 需要一個可連線的 repo。當使用者選擇其�
 
 **C 節：領域文件。** 預設為**單一 context**（repo 根目錄一份 `GLOSSARY.md` + `docs/adr/`）。這適合幾乎所有 repo；不用詢問就直接寫。
 
-只有在探索時發現 monorepo 跡象時，才提供**多 context**（根目錄一份 `GLOSSARY-MAP.md`，指向每個 context 各自的 `GLOSSARY.md`）選項。然後確認他們要哪一種配置。
+只有在探索時發現多個限界上下文時，才提供**多 context**（根目錄一份 `GLOSSARY-MAP.md`，指向每個 context 各自的 `GLOSSARY.md`）選項。然後確認他們要哪一種配置。
 
 ### 3. 確認並編輯
 
@@ -101,6 +101,8 @@ GitHub 或 GitLab tracker 需要一個可連線的 repo。當使用者選擇其�
 [一行摘要說明配置："single-context" 或 "multi-context"]. See `docs/agents/domain.md`.
 ```
 
+在 GitLab 上，在 `### Issue tracker` 摘要的結尾加上：「Write merge request (MR) descriptions with the `pr` skill.」
+
 只有在 `triage` 已安裝且 B 節有執行時，才包含 `### Triage labels` 子區塊，並寫入 `docs/agents/triage-labels.md`。如果沒有，兩者都省略。
 
 當 B 節在 GitHub 或 GitLab 上執行時，為 tracker 缺少的每一個設定好的標籤建立標籤（`gh label create` / `glab label create`）。
@@ -117,4 +119,4 @@ GitHub 或 GitLab tracker 需要一個可連線的 repo。當使用者選擇其�
 
 ### 5. 完成
 
-告訴使用者設定已完成，以及哪些 engineering skill 現在會讀取這些檔案。提到他們之後可以直接編輯 `docs/agents/*.md`；只有在想切換 issue tracker 或從頭來過時，才需要重新執行這個 skill。
+告訴使用者設定已完成。提到他們之後可以直接編輯 `docs/agents/*.md`；只有在想切換 issue tracker 或從頭來過時，才需要重新執行這個 skill。

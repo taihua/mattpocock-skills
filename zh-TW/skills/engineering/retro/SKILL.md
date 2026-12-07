@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## 步驟
 
-1. 以 `writing-for-agents` 呼叫 Skill 工具，取得寫作風格指南。
+1. 以 `writing-for-agents` 呼叫 Skill 工具，取得引導檔案（steering file）的風格指南。
 
 2. 閱讀使用者指定之 session 的第一手資料。這可能代表要搜尋這台機器上的 session 紀錄。如果使用者沒有指定 session，預設為目前這一個。
 

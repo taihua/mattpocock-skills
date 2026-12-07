@@ -18,9 +18,12 @@ ADR（Architecture Decision Record，架構決策紀錄）存放在 `docs/adr/`�
 
 只有在真正有價值時才加入。大多數 ADR 都不需要。
 
-- **Status** frontmatter（`proposed | accepted | deprecated | superseded by ADR-NNNN`）：當決策會被重新檢視時很有用
 - **Considered Options（考慮過的選項）**：只有在被否決的替代方案值得記住時才加
 - **Consequences（後果）**：只有在需要特別指出不明顯的下游影響時才加
+
+## 當決策改變時
+
+程式碼說明應用程式做了_什麼_，並且一直是這件事的事實來源（source of truth）。ADR 補上的是_為什麼_。當程式碼已經偏離某份 ADR 時，為新的決策寫一份新的 ADR，在它的 Considered Options 中列出舊的做法（「我們這樣做過，後來放棄了，因為……」），然後刪掉舊的 ADR。Git 會保留它。也要刪掉任何不符合下方標準的 ADR。
 
 ## 編號
 

@@ -54,6 +54,9 @@
 **我的 `GLOSSARY.md` 有 500 行。1,000 行。3,000 行。我該怎麼辦？**
 大小只是症狀。原因是這個檔案吸收了從來就不屬於詞彙表的實作細節與決策。修正方式是一個直接的指示：`/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`（讓我的 GLOSSARY.md 更精簡，並移除其中所有的實作細節）。對一個臃腫的檔案執行它，大部分內容都會消失。只有在檔案已經精簡、但仍涵蓋讀者不會想同時掌握的兩個領域時，才用 `GLOSSARY-MAP.md` 拆分它。拆分一個臃腫的檔案，只會給你好幾個臃腫的檔案。這個 skill 在這方面的指引還不夠強，無法從一開始就防止膨脹，而追蹤這件事的 issue 仍然開放中。
 
+**我需要 `GLOSSARY.md` 還是 `GLOSSARY-MAP.md`？**
+從一份 `GLOSSARY.md` 開始。要數的是[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)，而不是套件：一個有二十個套件的 monorepo 也可以共用同一套語言。當同一個詞在 repo 的兩個部分意思不同，而且兩種意思都對時，就改用 `GLOSSARY-MAP.md`。要進行拆分，執行 `/domain-modeling split GLOSSARY.md by bounded context`。每個 context 會有自己的 `GLOSSARY.md`，而 repo 根目錄的 map 會連結到它們。
+
 **為什麼是 `GLOSSARY.md` 而不是 `CONTEXT.md`？**
 在 1.3.0 之前它叫做 `CONTEXT.md`（以及 `CONTEXT-MAP.md`）。這個檔案是一份詞彙表，僅此而已，所以 `GLOSSARY.md` 就直說了，而且正如一位讀者所說：「對 AI agent 來說，所有東西都是[情境（context）](https://www.aihero.dev/ai-coding-dictionary/context)」。如果你的 repo 還有 `CONTEXT.md`，重新執行 `/setup-matt-pocock-skills`：它會提議用 `git mv` 改名，並更新 `docs/agents/domain.md`。這套 skill 中的每一個都會尋找 `GLOSSARY.md`，所以保留舊名稱就代表要修補它們全部。
 

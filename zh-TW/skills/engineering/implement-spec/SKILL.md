@@ -12,7 +12,7 @@ issue tracker 應該已經提供給你了。如果沒有，請告訴使用者執
 
 這些 ticket 不是一串步驟。它們是一張**任務圖（task graph）**，彼此之間有阻擋關係。這表示永遠會有一個**前緣（frontier）**，由已經可以接手的 ticket 組成。
 
-每一個子代理都要以全新的 context window 啟動。
+把所有實際動手的工作（包括除錯）都委派給子代理，每一個子代理都要以全新的 context window 啟動。
 
 與子代理之間的溝通應該精簡。主要透過**情境指標（context pointer）**溝通：指向 spec、ticket、研究筆記和先前的 commit。不要重複透過指標就能取得的資訊。
 
@@ -37,6 +37,6 @@ issue tracker 應該已經提供給你了。如果沒有，請告訴使用者執
 
 7. 所有 ticket 都完成後，在整合分支上以 `code-review` 呼叫 Skill 工具。用一個全新的**實作子代理**修正 code review 提出的所有問題。
 
-8. 如果有 draft PR，把它標記為可審查（ready for review）。否則，以 issue tracker 結案工作的方式解決每張 ticket，並回報整合分支。
+8. 如果有 draft PR，改寫它的內文（保留結案引用），把 code review 的報告以留言貼到它上面，並把它標記為可審查（ready for review）。否則，以 issue tracker 結案工作的方式解決每張 ticket，並回報整合分支。
 
 9. 清理所有**實作子代理**的 worktree。
