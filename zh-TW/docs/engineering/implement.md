@@ -32,13 +32,13 @@
 
 一次執行有五個步驟，依序是：
 
-1. 閱讀 ticket 或 spec，找出接縫。
+1. 閱讀 ticket 以及它的 spec（如果有的話），找出接縫。
 2. 在事先約定的接縫上驅動 [tdd](https://aihero.dev/skills-tdd)，一次一個紅燈、綠燈切片。
 3. 經常做型別檢查，一邊進行一邊執行單一測試檔。
 4. 在最後執行一次完整的測試套件。
 5. 執行 [code-review](https://aihero.dev/skills-code-review)，然後 commit 到目前的分支。
 
-一次執行涵蓋一張 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 產出的 ticket 是曳光彈式的垂直切片，大小剛好能放進一個全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，所以預期的節奏是：清空情境、實作一張 ticket、commit、再清空。每張 ticket 都自成一體，所以你可以丟掉上一張 ticket 的情境。
+一次執行涵蓋一張 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 產出的 ticket 是曳光彈式的垂直切片，大小剛好能放進一個全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，所以預期的節奏是：清空情境、實作一張 ticket、commit、再清空。每次執行只需要它的 ticket 和 spec，所以你可以丟掉上一張 ticket 的情境。
 
 ## 事先約定的接縫
 
@@ -60,11 +60,9 @@
 
 沒有內建。它直接 commit 到目前的分支。好幾個人覺得這太急躁了，因為程式碼在他們能驗證它可運作之前就落地了。沒有設定旗標，也沒有 PR 模式。人們在觸發時覆寫它（「commit 到一個分支並開 PR」），或編輯他們本地的 skill 副本。當 agent 確實要寫 PR 時，[pr](https://aihero.dev/skills-pr) 會形塑它的內文。
 
-**`code-review` 說它看不到我的變更。**
+**我可以把審查排除在執行之外嗎？**
 
-`code-review` 審查的是 `git diff <fixed-point>...HEAD`，這不包含已暫存（staged）與工作樹中的變更。`implement` 在 commit 之前執行它，所以除非已經存在一個中間的 commit，否則那個 diff 中沒有任何東西可以審查。好幾個人回報過這個問題，而兩邊都還沒修正。先 commit，再針對你分岔出來的那個點進行審查。
-
-另外，有些人根本不想在執行中進行審查，因為一個審查自己剛寫的程式碼的 agent，會偏向它自己的解法。在一個新的 session 中針對一個固定點執行 [code-review](https://aihero.dev/skills-code-review)，是一個有效的替代方案。同樣的偏誤，也是那個 skill 把兩個軸放在不同子代理中執行的原因。
+可以。有些人不想在那裡進行審查，因為一個審查自己剛寫的程式碼的 agent，會偏向它自己的解法。在一個新的 session 中針對一個固定點執行 [code-review](https://aihero.dev/skills-code-review)，是一個有效的替代方案。同樣的偏誤，也是那個 skill 把兩個軸放在不同子代理中執行的原因。
 
 **一張 ticket 燒掉了 15 萬 token。是我用錯了嗎？**
 
@@ -72,7 +70,7 @@
 
 **在一個新的 session 中執行 `/implement #2`，結果它處理了一件完全無關的事。**
 
-agent 把 `#2` 解析成情境中另一份有編號的清單，例如一個待辦檔案或檢查清單，而不是設定好的 tracker。`implement` 現在會從 issue tracker 取得傳入的引用，並在開始之前說出它的標題，在引用有歧義時也會詢問。檢查那個標題是否符合你指的 ticket；傳入 issue 的 URL 或 `owner/repo#2` 就能完全消除歧義。
+agent 把 `#2` 解析成情境中另一份有編號的清單，例如一個待辦檔案或檢查清單，而不是設定好的 tracker。`implement` 現在會從 issue tracker 取得傳入的引用（以及它的 spec，如果有的話），並在開始之前說出那張 ticket 的標題，在引用有歧義時也會詢問。檢查那個標題是否符合你指的 ticket；傳入 issue 的 URL 或 `owner/repo#2` 就能完全消除歧義。
 
 ## 它有效的跡象
 

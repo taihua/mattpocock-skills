@@ -3,7 +3,7 @@ name: code-review
 description: "沿著兩個軸審查自某個固定點（commit、分支、tag 或 merge-base）以來的變更：Standards（程式碼是否遵循這個 repo 文件化的程式碼規範？）與 Spec（程式碼是否符合原始 issue 或 spec 的要求？）。以平行的子代理執行兩項審查，並把結果並排呈現。當使用者想審查一個分支、一個 PR、進行中的變更，或要求「review since X（審查自 X 以來的變更）」時使用。"
 ---
 
-針對 `HEAD` 與使用者提供的某個固定點之間的 diff 進行雙軸審查：
+針對自使用者提供的某個固定點以來的變更進行雙軸審查：
 
 - **Standards（規範）**：程式碼是否符合這個 repo 文件化的程式碼規範？
 - **Spec（規格）**：程式碼是否忠實實作了原始的 issue 或 spec？
@@ -18,7 +18,7 @@ issue tracker 應該已經提供給你了。如果沒有，請告訴使用者執
 
 使用者說的是什麼，固定點就是什麼（commit SHA、分支名稱、tag、`main`、`HEAD~5` 等等）。如果他沒有指定，就詢問。
 
-記下一次 diff 指令：`git diff <fixed-point>...HEAD`（三個點，所以比較的對象是 merge-base）。同時透過 `git log <fixed-point>..HEAD --oneline` 記下 commit 清單。
+diff 是 `git diff --merge-base <fixed-point>`，再加上未追蹤的檔案（`git ls-files --others --exclude-standard`）。用 `git log <fixed-point>..HEAD --oneline` 列出 commit。
 
 在進一步之前，確認固定點可以被解析（`git rev-parse <fixed-point>`），而且 diff 不是空的。錯誤的 ref 或空的 diff 應該在這裡就失敗，而不是在兩個平行的子代理裡面才失敗。
 
@@ -61,13 +61,13 @@ issue tracker 應該已經提供給你了。如果沒有，請告訴使用者執
 
 **Standards 子代理的提示**應包含：
 
-- 完整的 diff 指令與 commit 清單。
+- 兩個 diff 指令，以及 commit 清單。
 - 你在步驟 3 找到的規範來源檔案清單，**加上步驟 3 的壞味道基準**，完整貼上（子代理沒有其他管道可以取得它）。
 - 任務簡述：「依檔案或 hunk（如果相關）回報：(a) diff 違反文件化規範的每一處：引用該規範（檔案 + 規則）；以及 (b) 你發現的任何基準壞味道：說出它的名稱並引用該 hunk。區分硬性違規與判斷題：違反文件化規範可以是硬性的，但基準壞味道永遠是判斷題，而且文件化的 repo 規範優先於基準。略過任何工具會強制執行的東西。400 字以內。」
 
 **Spec 子代理的提示**應包含：
 
-- diff 指令與 commit 清單。
+- 兩個 diff 指令，以及 commit 清單。
 - spec 的路徑或已取得的內容。
 - 任務簡述：「回報：(a) spec 要求但缺漏或只做了一部分的需求；(b) diff 中沒被要求的行為（範圍蔓延）；(c) 看起來已實作、但實作方式看起來是錯的需求。每一項發現都引用對應的 spec 內容。400 字以內。」
 

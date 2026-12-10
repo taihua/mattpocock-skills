@@ -9,7 +9,7 @@ description: 建立並磨利專案的領域模型。在討論程式碼庫的術�
 
 ## 檔案結構
 
-大多數 repo 只有單一 context：
+大多數 repo 只有單一個[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)，這是 DDD 意義上的 context：
 
 ```
 /

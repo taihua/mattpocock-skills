@@ -45,6 +45,6 @@ GitHub 的 issue 與 PR 共用同一組編號，所以單純的 `#42` 可能是�
 - **地圖**：單一個標上 `wayfinder:map` 的 issue，內文包含 Notes / Decisions-so-far / Fog。`gh issue create --label wayfinder:map`。
 - **子 ticket**：以 GitHub 子 issue 連結到地圖的 issue（參見**把 issue 設為某個父 issue 的子 issue**）。在沒有啟用子 issue 的地方，把子 issue 加到地圖內文的任務清單中，並在子 issue 內文最上方放 `Part of #<map>`。標籤：`wayfinder:<type>`（`research`/`prototype`/`grilling`/`task`）。一旦被認領，ticket 就指派給主導的開發者。
 - **阻擋**：參見「慣例」中的**阻擋**。
-- **前緣查詢**：列出地圖中開放的子項（`gh issue list --state open`，限定在地圖的子 issue 或任務清單內），去掉任何有開放阻擋者（參見**計算開放中的阻擋者**，或 `Blocked by` 那一行中有開放的 issue）或已有指派者的項目；依地圖順序排第一個的勝出。
+- **前緣查詢**：依地圖順序列出地圖中沒有指派者、也沒有開放阻擋者的開放子 issue；排第一個的勝出。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。沒有子 issue 時，改從地圖的任務清單讀取子項，並去掉任何有指派者、或 `Blocked by` 那一行中有開放 issue 的項目。
 - **認領**：`gh issue edit <n> --add-assignee @me`，這是 session 的第一個寫入動作。
 - **解決**：`gh issue comment <n> --body "<answer>"`，然後 `gh issue close <n>`，接著把一個情境指標（要點 + 連結）附加到地圖的 Decisions-so-far。

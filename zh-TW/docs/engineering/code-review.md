@@ -1,6 +1,6 @@
 ## 它做什麼
 
-`code-review` 沿著兩個軸，審查 `HEAD` 與你指定的某個固定點（一個 commit、一個分支、一個 tag、`main`、`HEAD~5`）之間的 diff。**Standards（規範）**問的是程式碼是否遵循這個 repo 寫程式碼的方式。**Spec（規格）**問的是程式碼是否做到了原始 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的。每個軸都在自己的[子代理（sub-agent）](https://www.aihero.dev/ai-coding-dictionary/subagent)中執行，所以兩者都看不到對方的推理。
+`code-review` 沿著兩個軸，審查你的工作樹與你指定的某個固定點（一個 commit、一個分支、一個 tag、`main`、`HEAD~5`）之間的 diff。**Standards（規範）**問的是程式碼是否遵循這個 repo 寫程式碼的方式。**Spec（規格）**問的是程式碼是否做到了原始 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的。每個軸都在自己的[子代理（sub-agent）](https://www.aihero.dev/ai-coding-dictionary/subagent)中執行，所以兩者都看不到對方的推理。
 
 這個 skill 從不合併或重新排序兩個軸。報告最後會列出*每個軸*最嚴重的問題，並拒絕在兩軸之間選出單一個贏家。一個變更可能通過其中一軸、卻沒通過另一軸。遵循每一條慣例、卻實作了錯的東西的程式碼，會通過 Standards、沒通過 Spec。完全做到 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) 要求、卻破壞了 repo 慣例的程式碼則相反。一個混合的判決會讓通過的那一軸掩蓋失敗的那一軸。
 
@@ -78,7 +78,7 @@ Spec 軸需要一份存在且找得到的 spec。它依以下順序尋找：
 
 **它會審查我還沒 commit 的工作嗎？**
 
-不會。它比對的是 `<fixed-point>...HEAD`。三個點的形式是從 merge-base 開始量，並排除已暫存與工作樹中的變更。如果 `implement` 還沒做一個中間的 commit，審查就看不到即將進入下一個 commit 的工作。先 commit，再審查，然後 amend 或加一個 fixup。
+會。它會審查自與你的固定點之間的 merge-base 以來的所有東西：commit、已暫存與未暫存的變更，以及 git 沒有忽略的新檔案。你工作樹中無關的編輯也會被審查，所以先把它們 stash 起來。
 
 ## 它有效的跡象
 

@@ -29,7 +29,7 @@
 2. 用 [tdd](https://aihero.dev/skills-tdd) 建置它的 ticket，一次一個紅燈、綠燈切片，
 3. 在回報完成之前，把整合分支的最新狀態合併進自己的分支，讓落地成為一次快轉（fast-forward）。
 
-tracker 決定是否要有 pull request。如果你的 tracker 透過 PR 結案工作，或你要求開一個，skill 會在第一次合併之後開一個 draft PR，並在最後把它標記為可審查。否則，執行會停在整合分支上，每張 ticket 都以你 tracker 結案工作的方式被解決，這在本地 markdown tracker 上可以完全離線運作。
+tracker 決定是否要有 pull request。如果你的 tracker 透過 PR 結案工作，或你要求開一個，skill 會在第一次合併之後開一個 draft PR。在最後，它會改寫 PR 內文、把程式碼審查的報告以留言貼到 PR 上，並把它標記為可審查。否則，執行會停在整合分支上，每張 ticket 都以你 tracker 結案工作的方式被解決，這在本地 markdown tracker 上可以完全離線運作。
 
 實作者與統籌者之間透過[情境指標（context pointers）](https://www.aihero.dev/ai-coding-dictionary/context-pointer)溝通（spec、ticket、共用的探索筆記、先前的 commit），而不是貼上摘要。這讓每個子代理的提示保持精簡，並在統籌者的視窗中留下空間給這張圖。
 

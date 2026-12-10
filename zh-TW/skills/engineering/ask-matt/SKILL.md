@@ -23,7 +23,7 @@ disable-model-invocation: true
    - 再 **`/handoff`** 把你學到的東西帶回來，並從原本的想法討論串中引用它。
 3. **分支：這是需要多個 session 的建置嗎？**
    - **是** → **`/to-spec`**（把討論串轉成一份 spec），接著用 **`/to-tickets`** 把它拆成曳光彈式的 ticket，每張都宣告它的**阻擋關係**。然後用以下兩種方式之一處理 ticket：
-     - 每張 ticket 用一次 **`/implement`**，**每張之間都 `/clear` 清空情境**。在本地 tracker 上，那就是 `.scratch/<feature>/issues/` 下每張 ticket 一個檔案，依阻擋者優先的順序手動處理；在真正的 tracker 上，阻擋關係會變成原生的阻擋連結，所以任何阻擋者都已完成的 ticket 都可以接手。每張 ticket 都自成一體，所以上一張的情境可以丟掉。
+     - 每張 ticket 用一次 **`/implement`**，**每張之間都 `/clear` 清空情境**。在本地 tracker 上，那就是 `.scratch/<feature>/issues/` 下每張 ticket 一個檔案，依阻擋者優先的順序手動處理；在真正的 tracker 上，阻擋關係會變成原生的阻擋連結，所以任何阻擋者都已完成的 ticket 都可以接手。每次執行只需要它的 ticket 和 spec，所以上一張的情境可以丟掉。
      - 用 **`/implement-spec`** 一次執行完整份 spec。它把 ticket 讀成一張**任務圖**，在已就緒的**前緣**上平行執行實作子代理，並把一切都落在一個**整合分支**上。當你寧可統籌整個建置、而不是自己逐張驅動 ticket 時使用。
    - **否** → 直接在這裡、在同一個 context window 中執行 **`/implement`**。
 

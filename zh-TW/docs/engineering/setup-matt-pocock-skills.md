@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | **Issue tracker** | 與你的 `git remote` 相符的那一個 | 一定會問，因為這是唯一真正的選擇 |
 | **分類標籤** | 保留五個標準名稱（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`） | 只有在 `triage` skill 已安裝時 |
-| **領域文件** | 單一 context：根目錄一份 `GLOSSARY.md` 加上 `docs/adr/` | 只有在發現 monorepo 跡象時，此時它會提供多 context 的 `GLOSSARY-MAP.md` 選項 |
+| **領域文件** | 單一 context：根目錄一份 `GLOSSARY.md` 加上 `docs/adr/` | 只有在找到多個限界上下文（bounded context）時，此時它會提供多 context 的 `GLOSSARY-MAP.md` 選項 |
 
 Tracker 的選項：
 
