@@ -47,4 +47,4 @@ GitHub 的 issue 與 PR 共用同一組編號，所以單純的 `#42` 可能是�
 - **阻擋**：參見「慣例」中的**阻擋**。
 - **前緣查詢**：依地圖順序列出地圖中沒有指派者、也沒有開放阻擋者的開放子 issue；排第一個的勝出。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。沒有子 issue 時，改從地圖的任務清單讀取子項，並去掉任何有指派者、或 `Blocked by` 那一行中有開放 issue 的項目。
 - **認領**：`gh issue edit <n> --add-assignee @me`，這是 session 的第一個寫入動作。
-- **解決**：`gh issue comment <n> --body "<answer>"`，然後 `gh issue close <n>`，接著把一個情境指標（要點 + 連結）附加到地圖的 Decisions-so-far。
+- **解決**：`gh issue comment <n> --body "<answer>"`，然後 `gh issue close <n>`，接著在地圖的 `## Decisions so far` 標題下加上一個情境指標（要點 + 連結）。

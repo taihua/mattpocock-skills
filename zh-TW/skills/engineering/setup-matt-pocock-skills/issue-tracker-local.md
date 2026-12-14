@@ -27,4 +27,4 @@
 - **阻擋**：靠近頂端的一行 `Blocked by: NN, NN`。當它列出的每個檔案都是 `resolved` 時，ticket 就解除阻擋。
 - **前緣**：掃描 `.scratch/<effort>/issues/`，找出開放、未被阻擋、未被認領的檔案；編號最小的勝出。
 - **認領**：在任何工作開始前，設定 `Status: claimed` 並存檔。
-- **解決**：在 `## Answer` 標題下附加答案，設定 `Status: resolved`，然後把一個情境指標（要點 + 連結）附加到 `map.md` 中地圖的 Decisions-so-far。
+- **解決**：在 `## Answer` 標題下附加答案，設定 `Status: resolved`，然後在 `map.md` 中的 `## Decisions so far` 標題下加上一個情境指標（要點 + 連結）。
