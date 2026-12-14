@@ -54,7 +54,7 @@ Spec 軸需要一份存在且找得到的 spec。它依以下順序尋找：
 - **Plugin marketplace。** 每個 skill 都會有一個 `mattpocock-skills:` 前綴，而內建的那個在不加限定的名稱下會變得很難觸及。
 - **單純的 skill 安裝。** 本地檔案勝出，這個 skill 會遮蔽內建的那個。
 
-一個解法是完全移除 Claude Code 的內建 skill。這能省下大量的[情境](https://www.aihero.dev/ai-coding-dictionary/context)，而衝突也就不再重要。遮蔽本身可以說是 Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 的 bug（skill 作者應該可以自由地為 skill 取任何名字），所以另一個解法是重新命名本地副本。`npx skills update` 會撤銷對 frontmatter 的編輯或重新命名的目錄。使用者回報的持久變通方法，是把 skill fork 成一個新名稱，並把 `code-review` 從受管理的集合中拿掉。記下你 fork 時的 commit，這樣你就能手動重新同步。
+建議的解法是關掉 Claude Code 的內建 skill：在 `~/.claude/settings.json` 中設定 `"disableBundledSkills": true`。這能省下大量的[情境](https://www.aihero.dev/ai-coding-dictionary/context)，衝突也就不再重要，而且那些用名稱呼叫 `code-review` 的 skill（[implement](https://aihero.dev/skills-implement)、[implement-spec](https://aihero.dev/skills-implement-spec)）會呼叫到這一個。遮蔽本身可以說是 Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 的 bug（skill 作者應該可以自由地為 skill 取任何名字），所以另一個解法是重新命名本地副本。`npx skills update` 會撤銷對 frontmatter 的編輯或重新命名的目錄。使用者回報的持久變通方法，是把 skill fork 成一個新名稱，並把 `code-review` 從受管理的集合中拿掉。記下你 fork 時的 commit，這樣你就能手動重新同步。
 
 **它的子代理一直再次觸發 `/code-review`，並派出更多 agent。**
 

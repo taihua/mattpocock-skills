@@ -43,4 +43,4 @@
 - **阻擋**：GitLab 的**原生阻擋連結**，這是標準且在 UI 上可見的表示方式。以留言的形式發布 `/blocked_by #<n>` quick action 來新增（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻擋連結是 Premium/Ultimate 方案的功能；在免費方案（或無法使用的地方），退而在描述最上方放一行 `Blocked by: #<n>, #<n>`。當每個阻擋者都關閉時，ticket 就解除阻擋。
 - **前緣查詢**：用 `glab api projects/:id/issues/<map>/links` 列出地圖的子項，保留帶有 `wayfinder:<type>` 標籤的開放 issue；去掉任何有開放阻擋者的項目：一條指向開放 issue 的原生 `blocked_by` 連結（`glab api projects/:id/issues/<child-iid>/links`）、`Blocked by` 那一行中有開放的 issue，或已有指派者；依地圖順序排第一個的勝出。
 - **認領**：`glab issue update <n> --assignee @me`，這是 session 的第一個寫入動作。
-- **解決**：`glab issue note <n> --message "<answer>"`，然後 `glab issue close <n>`，接著把一個情境指標（要點 + 連結）附加到地圖的 Decisions-so-far。
+- **解決**：`glab issue note <n> --message "<answer>"`，然後 `glab issue close <n>`，接著在地圖的 `## Decisions so far` 標題下加上一個情境指標（要點 + 連結）。
