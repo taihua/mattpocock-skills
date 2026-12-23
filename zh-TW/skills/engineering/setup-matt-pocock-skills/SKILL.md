@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 - `git remote -v` 與 `.git/config`：這是一個 GitHub repo 嗎？是哪一個？
 - repo 根目錄的 `AGENTS.md` 與 `CLAUDE.md`：有沒有其中一個存在？其中是否已經有 `## Agent skills` 段落？
-- repo 根目錄的 `GLOSSARY.md` 與 `GLOSSARY-MAP.md`，以及舊版的 `CONTEXT.md` / `CONTEXT-MAP.md`。如果存在舊版檔案，提議用 `git mv` 把它改成 `GLOSSARY` 的名稱，並在 `docs/agents/domain.md` 中改寫這些名稱。
+- repo 根目錄的 `GLOSSARY.md` 與 `GLOSSARY-MAP.md`，以及舊版的 `CONTEXT.md` / `CONTEXT-MAP.md`。如果存在舊版檔案，而且它是一份領域術語的詞彙表（而不是例如 `CLAUDE.md` 所連結的代理情境檔），提議用 `git mv` 把它改成 `GLOSSARY` 的名稱，並在 `docs/agents/domain.md` 中改寫這些名稱。
 - `docs/adr/` 以及任何 `src/*/docs/adr/` 目錄
 - `docs/agents/`：這個 skill 先前的產出是否已經存在？
 - `.scratch/`：這是已經在使用本地 markdown issue tracker 慣例的跡象
@@ -46,7 +46,7 @@ disable-model-invocation: true
 - **本地 markdown**：issue 以檔案形式放在這個 repo 的 `.scratch/<feature>/` 下（適合個人專案或沒有 remote 的 repo）
 - **其他**（Jira、Linear 等）：請使用者用一段話描述流程；skill 會把它以自由文字記錄下來
 
-把選擇記錄在 `docs/agents/issue-tracker.md`。GitHub 與 GitLab 的範本帶有一個「PR 作為請求管道」的旗標，預設為**關閉**。保持關閉，也不要提起它：想把外部 PR 放進分類佇列的使用者，之後可以自己在檔案中切換這個旗標。
+把選擇記錄在 `docs/agents/issue-tracker.md`。GitHub 與 GitLab 的範本帶有一個「PR 作為請求管道」的旗標，預設為**關閉**。保持關閉：想把外部 PR 放進分類佇列的使用者，之後可以自己在檔案中切換這個旗標。
 
 GitHub 或 GitLab tracker 需要一個可連線的 repo。當使用者選擇其中之一，但沒有任何 `git remote` 指向該主機時，向他取得 repo 的 URL 並接上（需要的話先 `git init`，然後 `git remote add origin <url>`），再繼續往下。當 `gh repo view` / `glab repo view` 在這個目錄中能印出專案時就完成了；如果不行，就停下來並告訴使用者缺少什麼。
 

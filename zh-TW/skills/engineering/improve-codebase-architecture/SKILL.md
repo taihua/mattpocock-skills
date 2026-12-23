@@ -51,7 +51,7 @@ disable-model-invocation: true
 
 在報告最後加上一個**首要建議（Top recommendation）**區塊：你會先處理哪個候選項目，以及為什麼。
 
-**領域使用 GLOSSARY.md 的詞彙，架構使用 `/codebase-design` 的詞彙。** 如果 `GLOSSARY.md` 定義了「Order」，就說「Order 進件模組」，而不是「FooBarHandler」，也不是「Order service」。
+**領域使用 GLOSSARY.md 的詞彙，架構使用 `codebase-design` skill 的詞彙。** 如果 `GLOSSARY.md` 定義了「Order」，就說「Order 進件模組」，而不是「FooBarHandler」，也不是「Order service」。
 
 **ADR 衝突**：如果某個候選項目與既有的 ADR 矛盾，只有在摩擦真實到值得重新檢視該 ADR 時才提出來。在卡片中清楚標示（例如一個警告提示框：*「與 ADR-0007 矛盾，但值得重新討論，因為……」*）。不要列出每一個 ADR 禁止的理論性重構。
 

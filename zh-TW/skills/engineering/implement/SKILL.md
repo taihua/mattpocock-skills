@@ -14,4 +14,4 @@ disable-model-invocation: true
 
 完成後，把你的工作 commit 到目前的分支。
 
-接著以 "code-review" 呼叫 Skill 工具來審查這項工作。把任何修正 commit 在上面。
+接著以 "code-review" 呼叫 Skill 工具，審查這個 session 中做出的所有 commit。把任何修正 commit 在上面。
