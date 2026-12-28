@@ -26,7 +26,7 @@
 - **[情境指標（Context pointers）](https://www.aihero.dev/ai-coding-dictionary/context-pointer)**：存在於情境中的一個引用，它指名某份不在情境中的資料，並編碼了何時該去讀取它。skill 的 description 與 `AGENTS.md` 中指名某份文件的一行字是同樣的東西。決定 agent 多可靠地依循它的，是指標的*措辭*，而不是它指向的目標。
 - **資訊層級（Information hierarchy）**：從檔案內的步驟，到檔案內的參考，再到放在指標後面的揭露式參考的階梯。**[漸進式揭露（Progressive disclosure）](https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure)**就是把資料沿著這個階梯往下移，讓頂層保持容易閱讀。
 - **完成條件（Completion criteria）**：每個步驟的完成條件有多清楚、要求有多高，以及這種要求所帶來的**跑腿工作（legwork）**。它們是對抗**過早完成**的防線。
-- **主導詞（Leading words）**：一個已經存在於模型預訓練中的精簡概念（*tight（緊密）*、*red（紅燈）*、*tracer bullet（曳光彈）*），agent 在執行文件時會用它來思考。它在兩個地方發揮作用。在本文中它引導執行，在指標中它觸發調用。
+- **主導詞（Leading words）**：一個已經存在於模型預訓練中的精簡概念（*tight（緊密）*、*red（紅燈）*、*[tracer bullet（曳光彈）](https://www.aihero.dev/tracer-bullets)*），agent 在執行文件時會用它來思考。它在兩個地方發揮作用。在本文中它引導執行，在指標中它觸發調用。
 - **刪減（Pruning）**：單一事實來源、相關性，以及逐句套用的 no-op 測試，用來對抗**重複**、**沉積**與**蔓生**。
 
 ## 常見問題

@@ -16,7 +16,7 @@
 - **有一個要對齊的程式碼庫。** 使用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)。它是同樣的訪談，但它是[有狀態的（stateful）](https://www.aihero.dev/ai-coding-dictionary/stateful)：它會讀你的程式碼，並把學到的東西保存在 `GLOSSARY.md` 與 ADR 中。
 - **大到一個 session 裝不下。** 使用 [wayfinder](https://aihero.dev/skills-wayfinder)。它把這項工作畫成一張地圖，並在其中執行拷問 session。
 
-不要開啟[規劃模式（plan mode）](https://www.aihero.dev/ai-coding-dictionary/agent-mode)。規劃模式會讓 agent 急著產出一份計畫，但你要的是它一直問問題。
+不要開啟[規劃模式（plan mode）](https://www.aihero.dev/ai-coding-dictionary/agent-mode)。[規劃模式](https://www.aihero.dev/plan-mode-introduction)會讓 agent 急著產出一份計畫，但你要的是它一直問問題。
 
 ## 這是一場對話，不是一場面試
 

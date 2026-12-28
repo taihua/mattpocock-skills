@@ -44,7 +44,7 @@
 
 **我的 session 很長。現在就執行，還是重新開始？**
 
-預設上它審查的是目前的 session。這是最理想的情況，因為那些掙扎還在 context window 中。如果 session 已經離開了[聰明區（smart zone）](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就[清空（clear）](https://www.aihero.dev/ai-coding-dictionary/clearing)它，然後在新的 session 中執行 `/retro`，把它指向 session 紀錄中的前一個 session。
+預設上它審查的是目前的 session。這是最理想的情況，因為那些掙扎還在 [context window](https://www.aihero.dev/what-is-the-context-window) 中。如果 session 已經離開了[聰明區（smart zone）](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就[清空（clear）](https://www.aihero.dev/ai-coding-dictionary/clearing)它，然後在新的 session 中執行 `/retro`，把它指向 session 紀錄中的前一個 session。
 
 **agent 一直犯同樣的錯。我應該在 `CLAUDE.md` 加一行嗎？**
 

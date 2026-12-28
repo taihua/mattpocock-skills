@@ -33,7 +33,7 @@
 一次執行有五個步驟，依序是：
 
 1. 閱讀 ticket 以及它的 spec（如果有的話），找出接縫。
-2. 在事先約定的接縫上驅動 [tdd](https://aihero.dev/skills-tdd)，一次一個紅燈、綠燈切片。
+2. 在改變行為之前，先驅動 [tdd](https://aihero.dev/skills-tdd)（它會和你約定接縫），一次一個紅燈、綠燈切片。
 3. 經常做型別檢查，一邊進行一邊執行單一測試檔。
 4. 在最後執行一次完整的測試套件。
 5. 執行 [code-review](https://aihero.dev/skills-code-review)，然後 commit 到目前的分支。
