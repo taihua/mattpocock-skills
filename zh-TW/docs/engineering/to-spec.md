@@ -42,7 +42,7 @@ spec 之所以存在，是因為 context window 會結束。你在[拷問（gril
 這個標籤的意思是「不需要進一步分類」：這份文件已經完整到 agent 可以據以工作。它標記的是一份輸入，而不是一張工作單。但輪詢 `ready-for-agent` 的 [AFK（離線）](https://www.aihero.dev/ai-coding-dictionary/afk) agent 看不出這個差別。它們會試圖一次建完整份 spec，而不是接手 ticket 切片。這是這個 skill 被回報最多的問題。在它改變之前，請在你的 AFK agent 提示中明確排除父 spec，或在 `/to-tickets` 執行後移除這個標籤。
 
 **為什麼不從拷問直接進入 `/to-tickets`，跳過 spec？**
-很多時候你確實應該這樣做。只有在多 session 的工作上，spec 才值得它這一步。它的價值在於 ticket 是可拋棄的，而 spec 不是。每張 ticket 的大小是一個全新的 context window，之後就會被刪除或關閉，而 spec 則留下來，作為記錄它們背後理由的唯一地方。在單一 session 的變更上，這什麼都沒給你，你卻要付出一個額外的綜整步驟，讓[模型](https://www.aihero.dev/ai-coding-dictionary/model)有機會漂移。從拷問直接進入 `/implement`。
+很多時候你確實應該這樣做。只有在多 session 的工作上，spec 才值得它這一步。它的價值在於 ticket 是可拋棄的，而 spec 不是。每張 ticket 的大小是一個全新的 [context window](https://www.aihero.dev/what-is-the-context-window)，之後就會被刪除或關閉，而 spec 則留下來，作為記錄它們背後理由的唯一地方。在單一 session 的變更上，這什麼都沒給你，你卻要付出一個額外的綜整步驟，讓[模型](https://www.aihero.dev/ai-coding-dictionary/model)有機會漂移。從拷問直接進入 `/implement`。
 
 **我剛完成一張 wayfinder 地圖。我該餵給它什麼？**
 給它主要的地圖 issue，`/to-spec #<map_issue>`，而不是個別的決策 ticket。[wayfinder](https://aihero.dev/skills-wayfinder) 產出的是散布在地圖上的決策，而不是成品。`to-spec` 把它們收斂成一份你可以據以建置的文件。如果你把地圖直接接到 `/implement`，你就失去了這一步。

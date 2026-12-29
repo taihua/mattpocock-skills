@@ -13,7 +13,7 @@
 - **[setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md)**：為 engineering skill 設定這個 repo（issue tracker、分類標籤、領域文件的配置）。每個 repo 執行一次。
 - **[to-spec](./to-spec/SKILL.md)**：把目前的對話轉成一份 spec（規格），並發布到 issue tracker。
 - **[to-tickets](./to-tickets/SKILL.md)**：把任何計畫、spec 或對話拆成一組曳光彈（tracer-bullet）式的 ticket，每張都宣告它的阻擋關係，可以是本地檔案中的文字，也可以是真正 tracker 上的原生阻擋連結。
-- **[implement](./implement/SKILL.md)**：實作 spec 或一組 ticket 所描述的工作，在事先約定的接縫（seam）上驅動 `/tdd`，並在 commit 前以 `/code-review` 收尾。
+- **[implement](./implement/SKILL.md)**：實作 spec 或一組 ticket 所描述的工作，在改變行為之前先驅動 `/tdd`，並在 commit 前以 `/code-review` 收尾。
 - **[implement-spec](./implement-spec/SKILL.md)**：在單一整合分支上實作整份 spec。把 ticket 當作任務圖來處理，在已就緒的前緣上執行多個實作子代理以達到最大並行度，最後以 `/code-review` 收尾。
 - **[wayfinder](./wayfinder/SKILL.md)**：規劃一大塊工作（超過一個 agent session 能容納的量），在 issue tracker 上建立一張由決策 ticket 組成的共用地圖，一次解決一張，直到通往目的地的路變得清楚。
 - **[retro](./retro/SKILL.md)**：在一個 session 結束後，建議如何改善 coding agent 的環境（導覽、自動化檢查、程式碼規範、引導檔案、工具），依嚴重程度排序。

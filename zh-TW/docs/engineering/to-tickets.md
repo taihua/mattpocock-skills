@@ -2,7 +2,7 @@
 
 `to-tickets` 接收一份計畫、一份 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)，或你所在的這段對話，並把它拆成你 issue tracker 上的一組 **[ticket](https://www.aihero.dev/ai-coding-dictionary/ticket)**。每張 ticket 都宣告它的**阻擋關係（blocking edges）**：在它能開始之前必須先完成的其他 ticket。
 
-每張 ticket 都是一顆**曳光彈（tracer bullet）**：一條窄但完整、穿過變更每一層（schema、API、UI、測試）的路徑，只要一落地，你就能單獨展示它。這就是這個 skill 與「顯而易見的拆分方式」的差別，後者是一次切一層、最後再整合。它也把每張 ticket 的大小調整到能放進一個全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，因為接手這張 ticket 的會是一個從未看過你 spec 的 [session](https://www.aihero.dev/ai-coding-dictionary/session)。
+每張 ticket 都是一顆**[曳光彈（tracer bullet）](https://www.aihero.dev/tracer-bullets)**：一條窄但完整、穿過變更每一層（schema、API、UI、測試）的路徑，只要一落地，你就能單獨展示它。這就是這個 skill 與「顯而易見的拆分方式」的差別，後者是一次切一層、最後再整合。它也把每張 ticket 的大小調整到能放進一個全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，因為接手這張 ticket 的會是一個從未看過你 spec 的 [session](https://www.aihero.dev/ai-coding-dictionary/session)。
 
 ## 何時使用
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 你有一個 spec issue，而建置會橫跨好幾個 session | `/to-tickets`，或 `/to-tickets #<spec_issue>` |
 | 計畫只存在於對話中，從沒寫下來 | `/to-tickets` 會直接讀取討論串，不需要 spec |
-| 整個變更放得進一個 context window | [implement](https://aihero.dev/skills-implement)，跳過 ticket |
+| 整個變更放得進一個 [context window](https://www.aihero.dev/what-is-the-context-window) | [implement](https://aihero.dev/skills-implement)，跳過 ticket |
 | 什麼都還沒決定 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，然後 [to-spec](https://aihero.dev/skills-to-spec) |
 | 一張 [wayfinder](https://aihero.dev/skills-wayfinder) 地圖已經清楚了 | 先用 [to-spec](https://aihero.dev/skills-to-spec) 收斂地圖，再用 `/to-tickets` |
 
